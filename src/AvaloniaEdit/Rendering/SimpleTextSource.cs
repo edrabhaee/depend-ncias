@@ -16,26 +16,31 @@
 // OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 // DEALINGS IN THE SOFTWARE.
 
-using AvaloniaEdit.Text;
+using System;
+using Avalonia.Media.TextFormatting;
+using Avalonia.Utilities;
 
 namespace AvaloniaEdit.Rendering
 {
-    internal sealed class SimpleTextSource : TextSource
+	internal sealed class SimpleTextSource : ITextSource
 	{
-	    private readonly string _text;
-	    private readonly TextRunProperties _properties;
-		
+		private readonly string _text;
+		private readonly TextRunProperties _properties;
+
 		public SimpleTextSource(string text, TextRunProperties properties)
 		{
 			_text = text;
 			_properties = properties;
 		}
-		
-		public override TextRun GetTextRun(int characterIndex)
+
+		public TextRun GetTextRun(int textSourceCharacterIndex)
 		{
-		    if (characterIndex < _text.Length)
-				return new TextCharacters(_text, characterIndex, _text.Length - characterIndex, _properties);
-		    return new TextEndOfParagraph(1);
+			if (textSourceCharacterIndex < _text.Length)
+				return new TextCharacters(
+					new ReadOnlySlice<char>(_text.AsMemory(), textSourceCharacterIndex,
+						_text.Length - textSourceCharacterIndex), _properties);
+			
+			return new TextEndOfParagraph(1);
 		}
 	}
 }
