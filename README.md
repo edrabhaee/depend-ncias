@@ -1,6 +1,6 @@
 [![downloads](https://img.shields.io/nuget/dt/avalonia.Cuckoo)](https://www.nuget.org/packages/Avalonia.Cuckoo)
 [![Current stable version](https://img.shields.io/nuget/v/Avalonia.Cuckoo.svg)](https://www.nuget.org/packages/Avalonia.Cuckoo)
-# PyManager
+# depend-ncias
 
 This project is a port of [AvalonEdit](https://github.com/icsharpcode/AvalonEdit), a WPF-based text editor for [Avalonia](https://github.com/AvaloniaUI/Avalonia).
 
